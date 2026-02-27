@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Structure - Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Admin Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./users.html"><i class="fas fa-users"></i> User Management</a></li>
+      <li><a href="./school_structure.html" class="active"><i class="fas fa-school"></i> School Structure</a></li>
+      <li><a href="./oversight.html"><i class="fas fa-chart-line"></i> Academic Oversight</a></li>
+      <li><a href="./reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>School Structure</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div><strong id="userName">Admin</strong><span style="display:block;font-size:0.8rem;color:#666;">Administrator</span></div>
+        </div>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+        <button class="btn btn-primary tab-btn active" data-tab="schoolYears">School Years</button>
+        <button class="btn tab-btn" data-tab="gradeLevels">Grade Levels</button>
+        <button class="btn tab-btn" data-tab="sections">Sections</button>
+        <button class="btn tab-btn" data-tab="subjects">Subjects</button>
+        <button class="btn tab-btn" data-tab="assignments">Teacher Assignments</button>
+      </div>
+
+      <div id="tabSchoolYears" class="tab-content">
+        <h3 class="card-title">School Years</h3>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Year</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="schoolYearsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tabGradeLevels" class="tab-content" style="display:none;">
+        <h3 class="card-title">Grade Levels</h3>
+        <div id="gradeLevelsCheckboxes"></div>
+        <button class="btn btn-primary" onclick="saveGradeLevels()" style="margin-top:16px;">Save</button>
+      </div>
+      <div id="tabSections" class="tab-content" style="display:none;">
+        <h3 class="card-title">Sections</h3>
+        <button class="btn btn-primary" onclick="openAddSectionModal()" style="margin-bottom:16px;"><i class="fas fa-plus"></i> Add Section</button>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Section Name</th><th>Grade Level</th><th>Adviser</th><th>Actions</th></tr></thead>
+            <tbody id="sectionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tabSubjects" class="tab-content" style="display:none;">
+        <h3 class="card-title">Subjects</h3>
+        <button class="btn btn-primary" onclick="openAddSubjectModal()" style="margin-bottom:16px;"><i class="fas fa-plus"></i> Add Subject</button>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Subject Name</th><th>Grade Level</th><th>Actions</th></tr></thead>
+            <tbody id="subjectsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tabAssignments" class="tab-content" style="display:none;">
+        <h3 class="card-title">Teacher Assignments</h3>
+        <button class="btn btn-primary" onclick="openAssignTeacherModal()" style="margin-bottom:16px;"><i class="fas fa-plus"></i> Assign</button>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Teacher</th><th>Grade Level</th><th>Section</th><th>Subjects</th></tr></thead>
+            <tbody id="assignmentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="addSectionModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Add Section</h2><button class="modal-close" onclick="closeModal('addSectionModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Section Name</label><input type="text" id="newSectionName" placeholder="e.g. Section A"></div>
+        <div class="form-group"><label>Grade Level</label><select id="newSectionGrade"></select></div>
+        <div class="form-group"><label>Adviser</label><select id="newSectionAdviser"></select></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('addSectionModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveNewSection()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="addSubjectModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Add Subject</h2><button class="modal-close" onclick="closeModal('addSubjectModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Subject Name</label><input type="text" id="newSubjectName" placeholder="e.g. Math"></div>
+        <div class="form-group"><label>Grade Level</label><select id="newSubjectGrade"></select></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('addSubjectModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveNewSubject()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="assignTeacherModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Assign Teacher</h2><button class="modal-close" onclick="closeModal('assignTeacherModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Teacher</label><select id="assignTeacherId"></select></div>
+        <div class="form-group"><label>Grade Level</label><select id="assignGrade"></select></div>
+        <div class="form-group"><label>Section</label><select id="assignSection"></select></div>
+        <div class="form-group"><label>Subjects</label><div id="assignSubjectsCheckboxes"></div></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('assignTeacherModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAssignment()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/admin/school_structure.js"></script>
+</body>
+</html>

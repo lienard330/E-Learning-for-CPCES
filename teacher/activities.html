@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activities & Assignments - Teacher</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/teacher.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Teacher Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./classes.html"><i class="fas fa-users"></i> My Classes</a></li>
+      <li><a href="./lessons.html"><i class="fas fa-book"></i> Lessons</a></li>
+      <li><a href="./activities.html" class="active"><i class="fas fa-tasks"></i> Activities & Assignments</a></li>
+      <li><a href="./quizzes.html"><i class="fas fa-question-circle"></i> Quizzes & Exams</a></li>
+      <li><a href="./gradebook.html"><i class="fas fa-table"></i> Gradebook</a></li>
+      <li><a href="./analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+      <li><a href="./attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+      <li><a href="./announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+      <li><a href="./reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Activities & Assignments</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">T</div>
+          <div><strong id="userName">Teacher</strong><span style="display:block;font-size:0.8rem;color:#666;">Teacher</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('createAssignModal')"><i class="fas fa-plus"></i> Create Assignment</button>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <button class="btn tab-btn active" data-tab="assignments">Assignments</button>
+        <button class="btn tab-btn" data-tab="submissions">Submissions</button>
+      </div>
+      <div id="tabAssignments">
+        <div class="table-responsive">
+          <table id="assignmentsTable">
+            <thead><tr><th>Title</th><th>Subject</th><th>Section</th><th>Deadline</th><th>Submitted/Total</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tabSubmissions" style="display:none;">
+        <div class="table-responsive">
+          <table id="submissionsTable">
+            <thead><tr><th>Student</th><th>Assignment</th><th>Date</th><th>File</th><th>Score</th><th>Feedback</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="createAssignModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Create Assignment</h2><button class="modal-close" onclick="closeModal('createAssignModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Title</label><input type="text" id="assignTitle" placeholder="Assignment title"></div>
+        <div class="form-group"><label>Instructions</label><textarea id="assignInstructions" rows="3"></textarea></div>
+        <div class="form-group"><label>Subject</label><select id="assignSubject"></select></div>
+        <div class="form-group"><label>Section</label><select id="assignSection"></select></div>
+        <div class="form-group"><label>Deadline</label><input type="date" id="assignDeadline"></div>
+        <div class="form-group"><label>Max Score</label><input type="number" id="assignMaxScore" value="100"></div>
+        <div class="form-group"><label>Rubric</label><input type="text" id="assignRubric" placeholder="Grading criteria"></div>
+        <div class="form-group"><label><input type="checkbox" id="assignAllowUpload" checked> Allow file upload</label></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('createAssignModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAssignment()">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gradeModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Grade Submission</h2><button class="modal-close" onclick="closeModal('gradeModal')">&times;</button></div>
+      <div class="modal-body">
+        <input type="hidden" id="gradeSubId">
+        <div class="form-group"><label>Score</label><input type="number" id="gradeScore" placeholder="Score"></div>
+        <div class="form-group"><label>Feedback</label><textarea id="gradeFeedback" rows="3" placeholder="Teacher feedback"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('gradeModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveGrade()">Save Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/teacher/activities.js"></script>
+</body>
+</html>

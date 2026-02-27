@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Calbayog Pilot Central Elementary School</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Admin Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./users.html"><i class="fas fa-users"></i> User Management</a></li>
+      <li><a href="./school_structure.html"><i class="fas fa-school"></i> School Structure</a></li>
+      <li><a href="./oversight.html"><i class="fas fa-chart-line"></i> Academic Oversight</a></li>
+      <li><a href="./reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Dashboard Overview</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div>
+            <strong id="userName">Admin</strong>
+            <span style="display:block;font-size:0.8rem;color:#666;" id="userRole">Administrator</span>
+          </div>
+        </div>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <h3>Total Users</h3>
+        <div class="value" id="statUsers">0</div>
+        <a href="./users.html">View Details →</a>
+      </div>
+      <div class="stat-card green">
+        <h3>Total Teachers</h3>
+        <div class="value" id="statTeachers">0</div>
+        <a href="./users.html?role=teacher">View Details →</a>
+      </div>
+      <div class="stat-card cyan">
+        <h3>Total Students</h3>
+        <div class="value" id="statStudents">0</div>
+        <a href="./users.html?role=student">View Details →</a>
+      </div>
+      <div class="stat-card orange">
+        <h3>Active Sections</h3>
+        <div class="value" id="statSections">0</div>
+        <a href="./school_structure.html">View Details →</a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;" class="admin-dashboard-grid">
+      <div class="card">
+        <h3 class="card-title">Recent Activity</h3>
+        <div class="table-responsive">
+          <table id="activityTable">
+            <thead>
+              <tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">At-Risk Students</h3>
+        <div class="table-responsive">
+          <table id="atRiskTable">
+            <thead>
+              <tr><th>Name</th><th>Grade</th><th>Section</th><th>Average</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">System Activity</h3>
+      <div style="height:250px;">
+        <canvas id="systemActivityChart"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/admin/dashboard.js"></script>
+</body>
+</html>

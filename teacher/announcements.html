@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements - Teacher</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/teacher.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Teacher Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./classes.html"><i class="fas fa-users"></i> My Classes</a></li>
+      <li><a href="./lessons.html"><i class="fas fa-book"></i> Lessons</a></li>
+      <li><a href="./activities.html"><i class="fas fa-tasks"></i> Activities & Assignments</a></li>
+      <li><a href="./quizzes.html"><i class="fas fa-question-circle"></i> Quizzes & Exams</a></li>
+      <li><a href="./gradebook.html"><i class="fas fa-table"></i> Gradebook</a></li>
+      <li><a href="./analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+      <li><a href="./attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+      <li><a href="./announcements.html" class="active"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+      <li><a href="./reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Announcements</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">T</div>
+          <div><strong id="userName">Teacher</strong><span style="display:block;font-size:0.8rem;color:#666;">Teacher</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('postModal')"><i class="fas fa-plus"></i> Post Announcement</button>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <button class="btn tab-btn active" data-tab="announcements">My Announcements</button>
+        <button class="btn tab-btn" data-tab="weekly">Weekly Learning Plan</button>
+      </div>
+      <div id="tabAnnouncements">
+        <table id="announcementsTable">
+          <thead><tr><th>Title</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="tabWeekly" style="display:none;">
+        <p>Weekly Learning Plan - Week <input type="number" id="wlpWeek" value="1" style="width:60px;"> <button class="btn btn-primary" onclick="postWeeklyPlan()">Post</button></p>
+        <div class="form-group"><label>Subject</label><select id="wlpSubject"></select></div>
+        <div class="form-group"><label>Objectives</label><textarea id="wlpObjectives" rows="3"></textarea></div>
+        <div class="form-group"><label>Activities</label><textarea id="wlpActivities" rows="3"></textarea></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="postModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Post Announcement</h2><button class="modal-close" onclick="closeModal('postModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label>Title</label><input type="text" id="annTitle" placeholder="Title"></div>
+        <div class="form-group"><label>Type</label><select id="annType"><option value="class">Class</option><option value="school">School</option></select></div>
+        <div class="form-group"><label>Target Section/Grade</label><select id="annTarget"></select></div>
+        <div class="form-group"><label>Content</label><textarea id="annContent" rows="4"></textarea></div>
+        <div class="form-group"><label>Schedule Date</label><input type="date" id="annDate"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('postModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAnnouncement()">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/teacher/announcements.js"></script>
+</body>
+</html>

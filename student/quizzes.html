@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes - Student</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/student.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Student Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./subjects.html"><i class="fas fa-book"></i> My Subjects</a></li>
+      <li><a href="./lessons.html"><i class="fas fa-book-open"></i> Lessons</a></li>
+      <li><a href="./activities.html"><i class="fas fa-tasks"></i> Activities</a></li>
+      <li><a href="./quizzes.html" class="active"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+      <li><a href="./grades.html"><i class="fas fa-chart-line"></i> My Grades</a></li>
+      <li><a href="./progress.html"><i class="fas fa-tachometer-alt"></i> Progress</a></li>
+      <li><a href="./announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Quizzes</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div><strong id="userName">Student</strong><span style="display:block;font-size:0.8rem;color:#666;">Student</span></div>
+        </div>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Available Quizzes</h3>
+      <table id="quizzesTable">
+        <thead><tr><th>Title</th><th>Subject</th><th>Time Limit</th><th>Status</th><th>Attempts</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="quizModal" class="modal-overlay" style="align-items:flex-start;padding:20px;">
+    <div class="modal-content" style="max-width:600px;">
+      <div class="modal-header">
+        <h2>Quiz - <span id="quizModalTitle"></span></h2>
+        <span id="quizTimer">00:00</span>
+        <button class="modal-close" onclick="closeQuizModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="quizQuestions"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Quiz Result</h2><button class="modal-close" onclick="closeModal('resultModal')">&times;</button></div>
+      <div class="modal-body">
+        <p><strong>Score:</strong> <span id="resultScore"></span></p>
+        <p id="resultRemarks"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/student/quizzes.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* student.css - Student portal specific styles */
+.tab-btn { background: #f0f0f0; color: #333; }
+.tab-btn.active { background: #1a73e8; color: #fff; }
+.grade-green { color: #1a9e6e; font-weight: 600; }
+.grade-yellow { color: #856404; font-weight: 600; }
+.grade-red { color: #721c24; font-weight: 600; }

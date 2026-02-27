@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Admin Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./users.html"><i class="fas fa-users"></i> User Management</a></li>
+      <li><a href="./school_structure.html"><i class="fas fa-school"></i> School Structure</a></li>
+      <li><a href="./oversight.html"><i class="fas fa-chart-line"></i> Academic Oversight</a></li>
+      <li><a href="./reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="./settings.html" class="active"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>System Settings</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div><strong id="userName">Admin</strong><span style="display:block;font-size:0.8rem;color:#666;">Administrator</span></div>
+        </div>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="card">
+        <h3 class="card-title">General Settings</h3>
+        <div class="form-group"><label>School Name</label><input type="text" id="schoolName" placeholder="School Name"></div>
+        <div class="form-group"><label>Address</label><input type="text" id="schoolAddress" placeholder="Address"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="schoolEmail" placeholder="Email"></div>
+        <div class="form-group"><label>Phone</label><input type="text" id="schoolPhone" placeholder="Phone"></div>
+        <button class="btn btn-primary" onclick="saveGeneral()">Save General Settings</button>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Academic Settings</h3>
+        <div class="form-group"><label>Current School Year</label><input type="text" id="schoolYear" placeholder="e.g. 2024-2025" readonly style="background:#f5f5f5;"></div>
+        <div class="form-group"><label>Current Quarter</label><select id="currentQuarter"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div class="form-group"><label>Grade Levels</label><div id="gradeCheckboxes"></div></div>
+        <button class="btn btn-primary" onclick="saveAcademic()">Save Academic Settings</button>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Security Settings</h3>
+        <div class="form-group"><label>Password Policy</label><select id="passwordPolicy"><option value="low">Low (6 chars)</option><option value="medium">Medium (8 chars, 1 number)</option><option value="high">High (10 chars, mixed)</option></select></div>
+        <div class="form-group"><label>Session Timeout (minutes)</label><input type="number" id="sessionTimeout" value="30"></div>
+        <div class="form-group"><label>Maximum Login Attempts</label><input type="number" id="maxLoginAttempts" value="3"></div>
+        <div class="form-group"><label><input type="checkbox" id="twoFactorAuth"> Enable Two-Factor Authentication</label></div>
+        <button class="btn btn-primary" onclick="saveSecurity()">Save Security Settings</button>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Backup & Restore</h3>
+        <p style="margin-bottom:12px;">Create a backup of the system database.</p>
+        <button class="btn btn-primary" onclick="createBackup()" style="margin-bottom:16px;"><i class="fas fa-download"></i> Create Backup</button>
+        <p style="margin-bottom:12px;">Restore the system from a backup file.</p>
+        <input type="file" id="restoreFile" style="margin-bottom:8px;">
+        <button class="btn btn-primary" onclick="restoreBackup()"><i class="fas fa-upload"></i> Restore</button>
+        <p style="margin:16px 0 12px;">Download system activity logs.</p>
+        <button class="btn" style="background:#6c757d;color:#fff;" onclick="downloadLogs()"><i class="fas fa-file-alt"></i> Download Logs</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/admin/settings.js"></script>
+</body>
+</html>

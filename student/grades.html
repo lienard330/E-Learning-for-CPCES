@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Grades - Student</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/student.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Student Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./subjects.html"><i class="fas fa-book"></i> My Subjects</a></li>
+      <li><a href="./lessons.html"><i class="fas fa-book-open"></i> Lessons</a></li>
+      <li><a href="./activities.html"><i class="fas fa-tasks"></i> Activities</a></li>
+      <li><a href="./quizzes.html"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+      <li><a href="./grades.html" class="active"><i class="fas fa-chart-line"></i> My Grades</a></li>
+      <li><a href="./progress.html"><i class="fas fa-tachometer-alt"></i> Progress</a></li>
+      <li><a href="./announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>My Grades</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div><strong id="userName">Student</strong><span style="display:block;font-size:0.8rem;color:#666;">Student</span></div>
+        </div>
+        <button class="btn btn-primary no-print" onclick="printPage()"><i class="fas fa-print"></i> Print Grades</button>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-responsive">
+        <table id="gradesTable">
+          <thead><tr><th>Subject</th><th>1st Quarter</th><th>2nd Quarter</th><th>3rd Quarter</th><th>4th Quarter</th><th>Final Grade</th><th>Remarks</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/student/grades.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Admin Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./users.html"><i class="fas fa-users"></i> User Management</a></li>
+      <li><a href="./school_structure.html"><i class="fas fa-school"></i> School Structure</a></li>
+      <li><a href="./oversight.html"><i class="fas fa-chart-line"></i> Academic Oversight</a></li>
+      <li><a href="./reports.html" class="active"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Reports</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div><strong id="userName">Admin</strong><span style="display:block;font-size:0.8rem;color:#666;">Administrator</span></div>
+        </div>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <select id="reportType" style="padding:10px 14px;border-radius:8px;border:1px solid #ddd;">
+          <option value="academic">Academic Report</option>
+          <option value="class">Class Summary</option>
+          <option value="missing">Missing Outputs</option>
+        </select>
+        <button class="btn btn-primary" onclick="generateReport()"><i class="fas fa-file-export"></i> Generate Report</button>
+      </div>
+      <div id="reportOutput" style="display:none;">
+        <h3 class="card-title">Report Result</h3>
+        <div style="display:flex;gap:8px;margin-bottom:16px;" class="no-print">
+          <button class="btn btn-primary" onclick="printPage()"><i class="fas fa-print"></i> Print</button>
+          <button class="btn btn-primary" onclick="exportToExcel()"><i class="fas fa-file-excel"></i> Export to Excel</button>
+          <button class="btn btn-primary" onclick="exportToPdf()"><i class="fas fa-file-pdf"></i> Export to PDF</button>
+        </div>
+        <div class="table-responsive">
+          <table id="reportTable">
+            <thead><tr id="reportHead"></tr></thead>
+            <tbody id="reportBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/admin/reports.js"></script>
+</body>
+</html>

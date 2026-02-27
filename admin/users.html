@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management - Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Admin Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./users.html" class="active"><i class="fas fa-users"></i> User Management</a></li>
+      <li><a href="./school_structure.html"><i class="fas fa-school"></i> School Structure</a></li>
+      <li><a href="./oversight.html"><i class="fas fa-chart-line"></i> Academic Oversight</a></li>
+      <li><a href="./reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>User Management</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div><strong id="userName">Admin</strong><span style="display:block;font-size:0.8rem;color:#666;">Administrator</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('addUserModal')"><i class="fas fa-plus"></i> Add User</button>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <select id="filterRole" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd;">
+          <option value="">All Roles</option>
+          <option value="admin">Admin</option>
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+        </select>
+        <select id="filterStatus" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd;">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <input type="text" id="searchUser" placeholder="Search by name, email, or username" style="padding:8px 14px;border:1px solid #ddd;border-radius:8px;flex:1;min-width:200px;">
+        <button class="btn btn-primary" onclick="filterUsers()"><i class="fas fa-filter"></i> Filter</button>
+      </div>
+      <h3 class="card-title">Users List</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span></span>
+        <button class="btn btn-primary no-print" onclick="printPage()"><i class="fas fa-print"></i> Print</button>
+      </div>
+      <div class="table-responsive">
+        <table id="usersTable">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="addUserModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add User</h2>
+        <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>Full Name</label><input type="text" id="newUserName" placeholder="Full Name"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="newUserEmail" placeholder="Email"></div>
+        <div class="form-group"><label>Username</label><input type="text" id="newUserUsername" placeholder="Username"></div>
+        <div class="form-group"><label>Role</label>
+          <select id="newUserRole">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Password</label><input type="password" id="newUserPassword" placeholder="Password"></div>
+        <div class="form-group"><label>Status</label>
+          <select id="newUserStatus">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('addUserModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveNewUser()">Save User</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editUserModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit User</h2>
+        <button class="modal-close" onclick="closeModal('editUserModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editUserId">
+        <div class="form-group"><label>Full Name</label><input type="text" id="editUserName" placeholder="Full Name"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="editUserEmail" placeholder="Email"></div>
+        <div class="form-group"><label>Username</label><input type="text" id="editUserUsername" placeholder="Username"></div>
+        <div class="form-group"><label>Role</label>
+          <select id="editUserRole">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Status</label>
+          <select id="editUserStatus">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('editUserModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEditUser()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/admin/users.js"></script>
+</body>
+</html>

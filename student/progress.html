@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress - Student</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/student.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">Student Panel</div>
+    <ul class="sidebar-nav">
+      <li><a href="./dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="./subjects.html"><i class="fas fa-book"></i> My Subjects</a></li>
+      <li><a href="./lessons.html"><i class="fas fa-book-open"></i> Lessons</a></li>
+      <li><a href="./activities.html"><i class="fas fa-tasks"></i> Activities</a></li>
+      <li><a href="./quizzes.html"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+      <li><a href="./grades.html"><i class="fas fa-chart-line"></i> My Grades</a></li>
+      <li><a href="./progress.html" class="active"><i class="fas fa-tachometer-alt"></i> Progress</a></li>
+      <li><a href="./announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+      <li><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="#" onclick="doLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Progress</h1>
+      <div class="header-actions">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div><strong id="userName">Student</strong><span style="display:block;font-size:0.8rem;color:#666;">Student</span></div>
+        </div>
+        <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div id="atRiskBanner" class="card" style="display:none;background:#f8d7da;border:1px solid #f5c6cb;">
+      <h3><i class="fas fa-exclamation-triangle"></i> At-Risk Warning</h3>
+      <p>Your average grade is below 75%. Please focus on improving your performance.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Lesson Completion per Subject</h3>
+      <div id="lessonProgress"></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Missing Tasks</h3>
+      <ul id="missingTasks"></ul>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Overall Completion</h3>
+      <div style="height:200px;"><canvas id="completionChart"></canvas></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/student/progress.js"></script>
+</body>
+</html>
