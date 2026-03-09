@@ -27,7 +27,7 @@ function renderSections() {
 function viewStudents(sectionId) {
   const sec = DB.sections.find(s => s.id === sectionId);
   const students = DB.users.filter(u => u.role === 'student' && u.section === sec?.name);
-  document.getElementById('viewStudentsBody').innerHTML = students.map(u => `<tr><td>${u.id}</td><td>${u.name}</td><td><span class="badge badge-success">${u.status || 'active'}</span></td></tr>`).join('') || '<tr><td colspan="3">No students</td></tr>';
+  document.getElementById('viewStudentsBody').innerHTML = students.map(u => `<tr><td>${u.lrn || u.id}</td><td>${u.name}</td><td><span class="badge badge-success">${u.status || 'active'}</span></td></tr>`).join('') || '<tr><td colspan="3">No students</td></tr>';
   openModal('viewStudentsModal');
 }
 
@@ -37,17 +37,19 @@ function openEnrollModal() {
   const sectionIds = assignments.map(a => a.sectionId);
   const sections = DB.sections.filter(s => sectionIds.includes(s.id));
   document.getElementById('enrollStudentSection').innerHTML = sections.map(s => `<option value="${s.id}">${s.name} (${s.gradeLevel})</option>`).join('') || '<option value="">No sections</option>';
-  document.getElementById('enrollStudentName').value = '';
-  document.getElementById('enrollStudentEmail').value = '';
+  document.getElementById('enrollStudentLRN').value = '';
   openModal('enrollStudentModal');
 }
 
 function saveEnrolledStudent() {
-  const name = document.getElementById('enrollStudentName').value.trim();
-  const email = document.getElementById('enrollStudentEmail').value.trim();
+  const lrnRaw = document.getElementById('enrollStudentLRN').value.trim().replace(/\D/g, '');
   const sectionId = document.getElementById('enrollStudentSection').value;
-  if (!name || !email || !sectionId) {
-    showToast('Please fill in all required fields', 'error');
+  if (!lrnRaw || !sectionId) {
+    showToast('Please enter LRN and select section', 'error');
+    return;
+  }
+  if (lrnRaw.length !== 12) {
+    showToast('LRN must be exactly 12 digits', 'error');
     return;
   }
   const sec = DB.sections.find(s => s.id === sectionId);
@@ -56,19 +58,19 @@ function saveEnrolledStudent() {
     return;
   }
   const users = DB.users;
-  const exists = users.some(u => u.email && u.email.toLowerCase() === email.toLowerCase());
+  const exists = users.some(u => u.role === 'student' && u.lrn === lrnRaw);
   if (exists) {
-    showToast('A user with this email already exists', 'error');
+    showToast('Student with this LRN is already enrolled', 'error');
     return;
   }
   const maxId = users.reduce((m, u) => Math.max(m, parseInt((u.id || 'U0').replace(/\D/g, ''))), 0);
   const newId = 'U' + String(maxId + 1).padStart(3, '0');
-  const username = email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '.');
   users.push({
     id: newId,
-    name,
-    email,
-    username,
+    lrn: lrnRaw,
+    name: 'Student ' + lrnRaw,
+    email: lrnRaw + '@lrn.school',
+    username: lrnRaw,
     role: 'student',
     password: 'student123',
     status: 'active',
@@ -78,6 +80,6 @@ function saveEnrolledStudent() {
   DB.users = users;
   closeModal('enrollStudentModal');
   renderSections();
-  showToast('Student enrolled successfully. Default password: student123', 'success');
+  showToast('Student enrolled successfully. Login: LRN, password: student123', 'success');
 }
 

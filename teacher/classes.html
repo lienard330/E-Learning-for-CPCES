@@ -61,8 +61,10 @@
     <div class="modal-content">
       <div class="modal-header"><h2>Enroll Student</h2><button class="modal-close" onclick="closeModal('enrollStudentModal')">&times;</button></div>
       <div class="modal-body">
-        <div class="form-group"><label>Full Name</label><input type="text" id="enrollStudentName" placeholder="Student full name" required></div>
-        <div class="form-group"><label>Email</label><input type="email" id="enrollStudentEmail" placeholder="email@example.com" required></div>
+        <div class="form-group">
+          <label>LRN <span style="color:#666;">(Learner Reference Number - 12 digits)</span></label>
+          <input type="text" id="enrollStudentLRN" placeholder="e.g. 123456789012" maxlength="12" pattern="[0-9]*" inputmode="numeric" required>
+        </div>
         <div class="form-group"><label>Section</label><select id="enrollStudentSection"></select></div>
       </div>
       <div class="modal-footer">
@@ -76,7 +78,7 @@
     <div class="modal-content">
       <div class="modal-header"><h2>Students in Section</h2><button class="modal-close" onclick="closeModal('viewStudentsModal')">&times;</button></div>
       <div class="modal-body">
-        <table><thead><tr><th>ID</th><th>Name</th><th>Status</th></tr></thead><tbody id="viewStudentsBody"></tbody></table>
+        <table><thead><tr><th>LRN</th><th>Name</th><th>Status</th></tr></thead><tbody id="viewStudentsBody"></tbody></table>
         <button class="btn btn-success" style="margin-top:16px;" onclick="closeModal('viewStudentsModal'); openEnrollModal();"><i class="fas fa-user-plus"></i> Enroll New Student</button>
       </div>
     </div>

@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('userName').textContent = session.name || 'Teacher';
     document.getElementById('userAvatar').textContent = (session.name || 'T').charAt(0).toUpperCase();
   }
-  const session = DB.session;
   const assignments = DB.teacherAssignments.filter(a => a.teacherId === session?.userId);
   const sectionIds = [...new Set(assignments.map(a => a.sectionId))];
   const students = DB.users.filter(u => u.role === 'student' && (u.section && sectionIds.includes ? true : assignments.some(a => a.sectionId === (DB.sections.find(s => s.name === u.section)?.id))));
@@ -22,7 +21,6 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('statGrade').textContent = session?.gradeLevel || assignments[0]?.gradeLevel || 'Grade 1';
   const pending = DB.submissions.filter(s => s.status === 'pending').length;
   document.getElementById('statPending').textContent = pending || 1;
-
   const grades = DB.grades;
   const atRisk = grades.filter(g => g.finalGrade < 75);
   const users = DB.users;

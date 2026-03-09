@@ -76,14 +76,20 @@ function redirectToLogin() {
   }
 }
 
-/** Perform login */
-function doLogin(email, password) {
-  if (!email || !password) return { success: false, message: 'Please enter email and password.' };
-  const emailLower = email.trim().toLowerCase();
+/** Perform login - accepts email, username, or LRN (12 digits) */
+function doLogin(identifier, password) {
+  if (!identifier || !password) return { success: false, message: 'Please enter email/LRN and password.' };
+  const identifierTrim = identifier.trim();
+  const identifierLower = identifierTrim.toLowerCase();
   const users = typeof DB !== 'undefined' ? DB.users : [];
-  const user = users.find(u => u.email && u.email.toLowerCase() === emailLower);
+  let user = users.find(u => u.email && u.email.toLowerCase() === identifierLower);
+  if (!user && /^\d{12}$/.test(identifierTrim.replace(/\D/g, ''))) {
+    const lrn = identifierTrim.replace(/\D/g, '').slice(0, 12);
+    user = users.find(u => u.role === 'student' && (u.lrn === lrn || u.username === lrn));
+  }
+  if (!user) user = users.find(u => u.username && u.username.toLowerCase() === identifierLower);
   let role, valid = false;
-  const cred = CREDENTIALS[emailLower];
+  const cred = CREDENTIALS[identifierLower];
   if (cred && cred.password === password) {
     valid = true;
     role = cred.role;
@@ -91,8 +97,8 @@ function doLogin(email, password) {
     valid = true;
     role = user.role;
   }
-  if (!valid) return { success: false, message: 'Invalid email or password.' };
-  const sessionUser = user || { id: 'U001', name: 'Admin', email: email, role: role, gradeLevel: null, section: null };
+  if (!valid) return { success: false, message: 'Invalid email/LRN or password.' };
+  const sessionUser = user || { id: 'U001', name: 'Admin', email: identifierTrim, role: role, gradeLevel: null, section: null };
   if (role === 'admin' && !sessionUser.name) sessionUser.name = 'Admin User';
   if (role === 'teacher' && !sessionUser.name) sessionUser.name = 'Juan Dela Cruz';
   if (role === 'student' && !sessionUser.name) sessionUser.name = 'Miguel Garcia';

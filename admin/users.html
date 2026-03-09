@@ -31,7 +31,7 @@
           <div class="user-avatar" id="userAvatar">A</div>
           <div><strong id="userName">Admin</strong><span style="display:block;font-size:0.8rem;color:#666;">Administrator</span></div>
         </div>
-        <button class="btn btn-primary" onclick="openModal('addUserModal')"><i class="fas fa-plus"></i> Add User</button>
+        <button class="btn btn-primary" onclick="openModal('addUserModal')"><i class="fas fa-plus"></i> Add Teacher</button>
         <button class="btn btn-outline-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
       </div>
     </div>
@@ -71,7 +71,7 @@
   <div id="addUserModal" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Add User</h2>
+        <h2>Add Teacher</h2>
         <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -80,10 +80,9 @@
         <div class="form-group"><label>Username</label><input type="text" id="newUserUsername" placeholder="Username"></div>
         <div class="form-group"><label>Role</label>
           <select id="newUserRole">
-            <option value="student">Student</option>
             <option value="teacher">Teacher</option>
-            <option value="admin">Admin</option>
           </select>
+          <small style="color:#666;">Admin can only add teachers. Students are added by teachers in My Classes.</small>
         </div>
         <div class="form-group"><label>Password</label><input type="password" id="newUserPassword" placeholder="Password"></div>
         <div class="form-group"><label>Status</label>
@@ -95,7 +94,7 @@
       </div>
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('addUserModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="saveNewUser()">Save User</button>
+        <button class="btn btn-primary" onclick="saveNewUser()">Save Teacher</button>
       </div>
     </div>
   </div>

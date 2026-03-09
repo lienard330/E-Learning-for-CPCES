@@ -81,7 +81,7 @@ function saveNewUser() {
   const name = document.getElementById('newUserName').value;
   const email = document.getElementById('newUserEmail').value;
   const username = document.getElementById('newUserUsername').value;
-  const role = document.getElementById('newUserRole').value;
+  const role = 'teacher'; // Admin can only add teachers; students are added by teachers
   const password = document.getElementById('newUserPassword').value;
   const status = document.getElementById('newUserStatus').value;
   if (!name || !email || !username || !password) {
@@ -99,5 +99,5 @@ function saveNewUser() {
   document.getElementById('newUserUsername').value = '';
   document.getElementById('newUserPassword').value = '';
   renderUsers();
-  showToast('User added successfully', 'success');
+  showToast('Teacher added successfully', 'success');
 }
